@@ -271,7 +271,7 @@ const translations = {
     "career2.term1": "Оплата за кожен закритий проєкт або партнерський відсоток від замовлення",
     "career2.term2": "Робота над реальними комерційними кейсами та власними SaaS-продуктами",
     "career2.term3": "Повна свобода дій, фокус на швидкість релізу (MVP за 24–48 годин)",
-    "career2.cta": "Подати заявку в @MrJackq",
+    "career2.cta": "Подати заявку в @qh333qh",
     "contact.eyebrow": "ВАШ НАСТУПНИЙ КРОК",
     "contact.title": "Перетворімо бізнес-задачу",
     "contact.title.accent": "на робоче рішення",
@@ -521,7 +521,7 @@ const translations = {
     "career2.term1": "Оплата за каждый закрытый проект или партнёрский процент от заказа",
     "career2.term2": "Работа над реальными коммерческими кейсами и собственными SaaS-продуктами",
     "career2.term3": "Полная свобода действий, фокус на скорость релиза (MVP за 24–48 часов)",
-    "career2.cta": "Подать заявку @MrJackq",
+    "career2.cta": "Подать заявку @qh333qh",
     "contact.eyebrow": "ВАШ СЛЕДУЮЩИЙ ШАГ",
     "contact.title": "Превратим бизнес-задачу",
     "contact.title.accent": "в рабочее решение",
@@ -771,7 +771,7 @@ const translations = {
     "career2.term1": "Paid per shipped project or through a partner share of the contract",
     "career2.term2": "Build real commercial case studies and our own SaaS products",
     "career2.term3": "Full autonomy, release-speed focus (MVPs in 24–48 hours)",
-    "career2.cta": "Apply via @MrJackq",
+    "career2.cta": "Apply via @qh333qh",
     "contact.eyebrow": "YOUR NEXT MOVE",
     "contact.title": "Turn a business challenge",
     "contact.title.accent": "into a working solution",
@@ -807,6 +807,7 @@ const translations = {
   },
 };
 
+function initializePortfolio() {
 let currentLanguage = "ua";
 
 function translationFor(language, key) {
@@ -861,10 +862,19 @@ function applyLanguage(language) {
     button.setAttribute("aria-pressed", String(isActive));
   });
 
-  localStorage.setItem("site_lang", language);
+  try {
+    window.localStorage.setItem("site_lang", language);
+  } catch (error) {
+    console.warn("Could not save the selected language in local storage.", error);
+  }
 }
 
-const savedLanguage = localStorage.getItem("site_lang");
+let savedLanguage = null;
+try {
+  savedLanguage = window.localStorage.getItem("site_lang");
+} catch (error) {
+  console.warn("Could not read the selected language from local storage.", error);
+}
 applyLanguage(Object.prototype.hasOwnProperty.call(translations, savedLanguage) ? savedLanguage : "ua");
 
 document.querySelectorAll("[data-lang]").forEach((button) => {
@@ -899,9 +909,8 @@ if (menuToggle && mainNav) {
   });
 }
 
-const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const scrollCards = [...document.querySelectorAll(
-  ".project-card.island, .solution-card.island, .price-card.island, .process-step.island, .team-card.island, .career-card.island, .quote-banner.island",
+  ".project-card.island, .solution-card.island, .price-card.island, .process-step.island, .team-card.island, .career-card.island, .quote-banner.island, .contact-shell.island",
 )];
 const scrollCardStates = scrollCards.map((element) => {
   element.classList.add("scroll-card");
@@ -922,7 +931,7 @@ const scrollCardStateByElement = new Map(
 const revealElements = [...document.querySelectorAll(".reveal")]
   .filter((element) => !element.classList.contains("scroll-card"));
 
-if (!prefersReducedMotion && "IntersectionObserver" in window) {
+if ("IntersectionObserver" in window) {
   const revealObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
@@ -939,8 +948,8 @@ if (!prefersReducedMotion && "IntersectionObserver" in window) {
   revealElements.forEach((element) => element.classList.add("is-visible"));
 }
 
-let scrollFrame = 0;
-let lastScrollFrameTime = 0;
+let lastAnimationFrameTime = 0;
+let animationFrame = 0;
 
 function smoothStep(value) {
   const progress = Math.max(0, Math.min(1, value));
@@ -948,35 +957,30 @@ function smoothStep(value) {
 }
 
 function updateScrollCards(timestamp) {
-  scrollFrame = 0;
   const viewportHeight = window.innerHeight;
-  const amplitude = window.innerWidth < 768 ? 50 : 120;
-  const frameFactor = lastScrollFrameTime
-    ? 1 - Math.exp(-Math.min(timestamp - lastScrollFrameTime, 50) / 80)
+  const amplitude = window.innerWidth < 768 ? 80 : 160;
+  const frameFactor = lastAnimationFrameTime
+    ? 1 - Math.exp(-Math.min(timestamp - lastAnimationFrameTime, 50) / 80)
     : 0.18;
-  lastScrollFrameTime = timestamp;
-  let needsAnotherFrame = false;
 
   scrollCardStates.forEach((state) => {
     let targetX = 0;
     let targetOpacity = 1;
     let targetScale = 1;
 
-    if (!prefersReducedMotion) {
-      const bounds = state.element.getBoundingClientRect();
-      const centerY = bounds.top + bounds.height / 2;
+    const bounds = state.element.getBoundingClientRect();
+    const centerY = bounds.top + bounds.height / 2;
 
-      if (centerY > viewportHeight * 0.7) {
-        const progress = smoothStep((centerY - viewportHeight * 0.7) / (viewportHeight * 0.45));
-        targetX = -amplitude * progress;
-        targetOpacity = 1 - 0.85 * progress;
-        targetScale = 1 - 0.04 * progress;
-      } else if (centerY < viewportHeight * 0.3) {
-        const progress = smoothStep((viewportHeight * 0.3 - centerY) / (viewportHeight * 0.45));
-        targetX = amplitude * progress;
-        targetOpacity = 1 - 0.85 * progress;
-        targetScale = 1 - 0.04 * progress;
-      }
+    if (centerY > viewportHeight * 0.7) {
+      const progress = smoothStep((centerY - viewportHeight * 0.7) / (viewportHeight * 0.45));
+      targetX = -amplitude * progress;
+      targetOpacity = 1 - 0.85 * progress;
+      targetScale = 1 - 0.04 * progress;
+    } else if (centerY < viewportHeight * 0.3) {
+      const progress = smoothStep((viewportHeight * 0.3 - centerY) / (viewportHeight * 0.45));
+      targetX = amplitude * progress;
+      targetOpacity = 1 - 0.85 * progress;
+      targetScale = 1 - 0.04 * progress;
     }
 
     state.x += (targetX - state.x) * frameFactor;
@@ -991,32 +995,29 @@ function updateScrollCards(timestamp) {
     state.element.style.setProperty("--tilt-x", `${state.tiltX.toFixed(2)}deg`);
     state.element.style.setProperty("--tilt-y", `${state.tiltY.toFixed(2)}deg`);
 
-    if (
-      Math.abs(targetX - state.x) > 0.08
-      || Math.abs(targetOpacity - state.opacity) > 0.002
-      || Math.abs(targetScale - state.scale) > 0.0005
-      || Math.abs(state.targetTiltX - state.tiltX) > 0.02
-      || Math.abs(state.targetTiltY - state.tiltY) > 0.02
-    ) {
-      needsAnotherFrame = true;
-    }
   });
-
-  if (needsAnotherFrame) scrollFrame = window.requestAnimationFrame(updateScrollCards);
 }
 
-function scheduleScrollUpdate() {
-  if (scrollFrame) return;
-  lastScrollFrameTime = 0;
-  scrollFrame = window.requestAnimationFrame(updateScrollCards);
+function scheduleAnimation() {
+  if (!animationFrame && !document.hidden) {
+    animationFrame = window.requestAnimationFrame(animateFrame);
+  }
 }
 
-window.addEventListener("scroll", scheduleScrollUpdate, { passive: true });
-window.addEventListener("resize", scheduleScrollUpdate);
-scheduleScrollUpdate();
+function animateFrame(timestamp) {
+  animationFrame = 0;
+  if (document.hidden) return;
+
+  updateScrollCards(timestamp);
+  lastAnimationFrameTime = timestamp;
+  scheduleAnimation();
+}
+
+window.addEventListener("scroll", scheduleAnimation, { passive: true });
+window.addEventListener("resize", scheduleAnimation);
 
 const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-if (canHover && !prefersReducedMotion) {
+if (canHover) {
   document.querySelectorAll(".island").forEach((card) => {
     card.addEventListener("pointermove", (event) => {
       const bounds = card.getBoundingClientRect();
@@ -1031,7 +1032,7 @@ if (canHover && !prefersReducedMotion) {
       if (state) {
         state.targetTiltX = normalizedY * -3;
         state.targetTiltY = normalizedX * 3;
-        scheduleScrollUpdate();
+        scheduleAnimation();
       }
     });
 
@@ -1042,109 +1043,22 @@ if (canHover && !prefersReducedMotion) {
       if (state) {
         state.targetTiltX = 0;
         state.targetTiltY = 0;
-        scheduleScrollUpdate();
+        scheduleAnimation();
       }
     });
   });
 }
 
-const snowCanvas = document.querySelector("#snow-canvas");
-const snowContext = snowCanvas?.getContext("2d", { alpha: true });
-const snowflakeCount = 64;
-let snowflakes = [];
-let snowFrame = 0;
-let lastSnowFrameTime = 0;
-
-function createSnowflakes(width, height) {
-  snowflakes = Array.from({ length: snowflakeCount }, () => ({
-    x: Math.random() * width,
-    y: Math.random() * height,
-    radius: 0.75 + Math.random() * 1.25,
-    speed: 12 + Math.random() * 30,
-    sway: 7 + Math.random() * 20,
-    frequency: 0.35 + Math.random() * 0.75,
-    phase: Math.random() * Math.PI * 2,
-    opacity: 0.16 + Math.random() * 0.29,
-  }));
-}
-
-function resizeSnowCanvas() {
-  if (!snowCanvas || !snowContext) return;
-
-  const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
-  const width = window.innerWidth;
-  const height = window.innerHeight;
-  snowCanvas.width = Math.round(width * pixelRatio);
-  snowCanvas.height = Math.round(height * pixelRatio);
-  snowCanvas.style.width = `${width}px`;
-  snowCanvas.style.height = `${height}px`;
-  snowContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-  createSnowflakes(width, height);
-  drawSnowflakes(0, 0);
-}
-
-function drawSnowflakes(deltaSeconds, elapsedSeconds) {
-  if (!snowCanvas || !snowContext) return;
-
-  const width = window.innerWidth;
-  const height = window.innerHeight;
-  snowContext.clearRect(0, 0, width, height);
-
-  snowflakes.forEach((flake) => {
-    if (deltaSeconds > 0) {
-      flake.y += flake.speed * deltaSeconds;
-      if (flake.y > height + 5) {
-        flake.y = -5;
-        flake.x = Math.random() * width;
-        flake.phase = Math.random() * Math.PI * 2;
-      }
-    }
-
-    const x = flake.x + Math.sin(elapsedSeconds * flake.frequency + flake.phase) * flake.sway;
-    snowContext.beginPath();
-    snowContext.fillStyle = `rgba(220, 235, 255, ${flake.opacity})`;
-    snowContext.filter = flake.radius > 1.5 ? "blur(0.7px)" : "none";
-    snowContext.arc(x, flake.y, flake.radius, 0, Math.PI * 2);
-    snowContext.fill();
-  });
-
-  snowContext.filter = "none";
-}
-
-function animateSnow(timestamp) {
-  snowFrame = 0;
-  if (!snowContext || document.hidden) return;
-
-  const deltaSeconds = lastSnowFrameTime
-    ? Math.min((timestamp - lastSnowFrameTime) / 1000, 0.05)
-    : 0;
-  lastSnowFrameTime = timestamp;
-  drawSnowflakes(prefersReducedMotion ? 0 : deltaSeconds, timestamp / 1000);
-
-  if (!prefersReducedMotion) snowFrame = window.requestAnimationFrame(animateSnow);
-}
-
-function startSnow() {
-  if (!snowFrame && !document.hidden) {
-    lastSnowFrameTime = 0;
-    snowFrame = window.requestAnimationFrame(animateSnow);
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    if (animationFrame) window.cancelAnimationFrame(animationFrame);
+    animationFrame = 0;
+    lastAnimationFrameTime = 0;
+  } else {
+    scheduleAnimation();
   }
-}
-
-if (snowCanvas && snowContext) {
-  resizeSnowCanvas();
-  startSnow();
-  window.addEventListener("resize", resizeSnowCanvas);
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) {
-      window.cancelAnimationFrame(snowFrame);
-      snowFrame = 0;
-      lastSnowFrameTime = 0;
-    } else {
-      startSnow();
-    }
-  });
-}
+});
+scheduleAnimation();
 
 const requestDialog = document.querySelector(".request-dialog");
 const requestForm = document.querySelector("#contact-form");
@@ -1179,7 +1093,14 @@ if (requestDialog && requestForm && packageSelect) {
       `${translationFor(currentLanguage, "form.contact.label")}: ${String(formData.get("contact")).trim()}`,
       `${translationFor(currentLanguage, "form.package.label")}: ${translationFor(currentLanguage, `package.${packageKey}`)}`,
     ].join("\n");
-    const telegramUrl = `https://t.me/MrJackq?text=${encodeURIComponent(message)}`;
+    const telegramUrl = `https://t.me/qh333qh?text=${encodeURIComponent(message)}`;
     window.location.assign(telegramUrl);
   });
+}
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initializePortfolio, { once: true });
+} else {
+  initializePortfolio();
 }
