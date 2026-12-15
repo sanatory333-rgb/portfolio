@@ -3,35 +3,50 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090b0f">
-  <meta name="description" content="Швидкі сайти, Telegram-боти та Mini Apps під ключ. Запуск за 1–3 дні, без щомісячної плати за хостинг.">
-  <title>Mr. Jack // Web Dev — сайти, що приводять клієнтів</title>
+  <meta name="theme-color" content="#090A0F">
+  <meta name="description" content="B2B-автоматизація, High-Conversion сайти, Telegram Mini Apps, CRM та парсинг даних. Розробка цифрових рішень для бізнесу від MR. JACK // DEV." data-i18n-content="meta.description">
+  <meta property="og:title" content="MR. JACK // DEV — B2B Web Development & Automation" data-i18n-content="meta.title">
+  <meta property="og:description" content="Сайти, CRM-системи, Telegram Mini Apps та автоматизація бізнесу під ключ." data-i18n-content="meta.description">
+  <meta property="og:type" content="website">
+  <title data-i18n="meta.title">MR. JACK // DEV — B2B Web Development &amp; Automation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <div class="page-noise" aria-hidden="true"></div>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <div class="page-glow page-glow-top" aria-hidden="true"></div>
+  <div class="page-glow page-glow-bottom" aria-hidden="true"></div>
+
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="Mr. Jack — на початок">
-        <span class="brand-mark">J<span>.</span></span>
+      <a class="brand" href="#top" aria-label="MR. JACK // DEV — на початок" data-i18n-aria-label="brand.home">
+        <span class="brand-mark" aria-hidden="true">J<span>.</span></span>
         <span class="brand-name">MR. JACK <i>//</i> DEV</span>
       </a>
-      <button class="menu-toggle" type="button" aria-label="Відкрити меню" aria-expanded="false">
+      <button class="menu-toggle" type="button" aria-label="Відкрити меню" data-i18n-aria-label="nav.menu.open" aria-expanded="false" aria-controls="main-nav">
         <span></span><span></span>
       </button>
-      <nav class="main-nav" aria-label="Головна навігація">
-        <a href="#projects">Проєкти</a>
-        <a href="#services">Послуги та ціни</a>
-        <a href="#benefits">Переваги</a>
-        <a href="#contact">Контакти</a>
+      <nav class="main-nav" id="main-nav" aria-label="Головна навігація" data-i18n-aria-label="nav.label">
+        <a href="#cases" data-i18n="nav.cases">Кейси</a>
+        <a href="#solutions" data-i18n="nav.solutions">B2B-рішення</a>
+        <a href="#pricing" data-i18n="nav.pricing">Тарифи</a>
+        <a href="#process" data-i18n="nav.process">Процес</a>
+        <a href="#careers" data-i18n="nav.vacancies">Вакансії</a>
+        <a href="#contacts" data-i18n="nav.contacts">Контакти</a>
       </nav>
-      <a class="button button-outline header-cta" href="https://t.me/MrJackq" target="_blank" rel="noreferrer">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21.7 3.4-3.3 16c-.2 1.1-.8 1.4-1.7.9l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8 8.8-8c.4-.3-.1-.5-.6-.2L6.3 13.4l-4.6-1.5c-1-.3-1-1 .2-1.5L19.8 3c.9-.3 1.7.2 1.9.4Z"/></svg>
-        Написати в Telegram
-      </a>
+      <div class="header-actions">
+        <div class="lang-switcher" role="group" aria-label="Оберіть мову" data-i18n-aria-label="lang.label">
+          <button type="button" data-lang="ua" class="active" aria-pressed="true">UA</button>
+          <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button class="button button-outline header-cta" type="button" data-open-dialog>
+          <span data-i18n="nav.cta">Обговорити проєкт</span><span aria-hidden="true">↗</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -39,186 +54,418 @@
     <section class="hero section-shell">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <div class="availability"><span class="status-dot"></span> Вільний для нових проєктів <b>·</b> Дніпро / Онлайн</div>
-          <p class="eyebrow"><span>01</span> WEB / AUTOMATION / TELEGRAM</p>
-          <h1>Створюю швидкі сайти, Telegram-боти та Mini Apps, <span class="text-gradient">які приводять клієнтів</span></h1>
-          <p class="hero-subtitle">Запуск за 1–3 дні під ключ. Заявки миттєво надходять у Telegram, керування — просто з телефону, а хостинг не коштує щомісяця.</p>
+          <div class="availability"><span class="status-dot" aria-hidden="true"></span> <span data-i18n="status.open">Open for B2B projects</span> <b>·</b> <span data-i18n="status.location">Дніпро / Remote</span></div>
+          <p class="eyebrow"><span>01</span> <span data-i18n="hero.eyebrow">B2B WEB DEVELOPMENT &amp; AUTOMATION</span></p>
+          <h1><span data-i18n="hero.title">Розробка сайтів, CRM-систем та Telegram-ботів</span> <span class="text-gradient" data-i18n="hero.title.accent">для бізнесу під ключ від 2 днів</span></h1>
+          <p class="hero-subtitle" data-i18n="hero.subtitle">Проєктуємо High-Conversion лендінги, парсери лідів, Web Apps та адмін-панелі з інтеграцією в Telegram. Нульові витрати на хостинг завдяки Serverless-архітектурі.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#projects">Дивитись живі проєкти <span aria-hidden="true">↗</span></a>
-            <a class="button button-quiet" href="#contact">Розрахувати вартість <span aria-hidden="true">↓</span></a>
+            <a class="button button-primary" href="https://t.me/MrJackq" target="_blank" rel="noopener noreferrer"><span data-i18n="hero.telegram">Написати в Telegram</span> <span aria-hidden="true">↗</span></a>
+            <a class="button button-quiet" href="#cases"><span data-i18n="hero.cases">Дивитися кейси</span> <span aria-hidden="true">↓</span></a>
           </div>
-          <div class="hero-meta">
-            <span><i class="meta-line"></i> ШВИДКИЙ ЗАПУСК</span>
-            <span><i class="meta-line"></i> БЕЗ АБОНПЛАТИ</span>
+          <div class="hero-meta" aria-label="Переваги" data-i18n-aria-label="hero.benefits">
+            <span><i class="meta-line" aria-hidden="true"></i> <span data-i18n="hero.meta.launch">ШВИДКИЙ ЗАПУСК</span></span>
+            <span><i class="meta-line" aria-hidden="true"></i> <span data-i18n="hero.meta.serverless">SERVERLESS · 0 ₴ / МІС</span></span>
           </div>
         </div>
-        <div class="hero-visual" aria-label="Інтерфейс цифрового продукту" role="img">
-          <div class="visual-orbit orbit-one"></div>
-          <div class="visual-orbit orbit-two"></div>
-          <div class="code-window">
-            <div class="window-top"><div class="window-dots"><i></i><i></i><i></i></div><span>jack.dev / dashboard</span><span class="window-live"><i></i> LIVE</span></div>
-            <div class="window-content">
-              <div class="mock-greeting"><span class="mock-avatar">J</span><div><small>ПАНЕЛЬ КЕРУВАННЯ</small><strong>Привіт, Jack <span>✦</span></strong></div></div>
-              <div class="mock-stat"><div><small>НОВІ ЗАЯВКИ</small><strong>+24 <em>↗ 18%</em></strong></div><div class="chart-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-              <div class="mock-list-head"><span>ОСТАННІ ЗАПИТИ</span><span>СЬОГОДНІ</span></div>
-              <div class="mock-row"><span class="row-icon row-green">S</span><div><b>SaluteCars.dp</b><small>Заявка на автовикуп</small></div><span class="row-time">10:42</span></div>
-              <div class="mock-row"><span class="row-icon row-amber">M</span><div><b>Майстер Дніпро</b><small>Розрахунок вартості</small></div><span class="row-time">09:18</span></div>
-              <div class="mock-row"><span class="row-icon row-blue">T</span><div><b>Telegram Mini App</b><small>Новий користувач</small></div><span class="row-time">08:56</span></div>
-              <div class="mock-footer"><span><i></i> Сайт працює швидко</span><span>0 грн / міс</span></div>
+
+        <div class="hero-visual" aria-label="Макет панелі бізнес-аналітики" data-i18n-aria-label="hero.visual.label">
+          <div class="visual-orbit orbit-one" aria-hidden="true"></div>
+          <div class="visual-orbit orbit-two" aria-hidden="true"></div>
+          <div class="dashboard island float-slow">
+            <div class="window-top">
+              <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+              <span>mrjack.dev / analytics</span>
+              <span class="window-live"><i aria-hidden="true"></i> <span data-i18n="dashboard.live">LIVE</span></span>
+            </div>
+            <div class="dashboard-content">
+              <div class="mock-greeting"><span class="mock-avatar">J</span><div><small data-i18n="dashboard.panel">B2B CONTROL PANEL</small><strong><span data-i18n="dashboard.greeting">Панель зростання</span> <span>✦</span></strong></div></div>
+              <div class="mock-stat">
+                <div><small data-i18n="dashboard.processed">ОБРОБЛЕНО ДАНИХ</small><strong>22k <em>↗ +18%</em></strong></div>
+                <div class="chart-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              </div>
+              <div class="mock-list-head"><span data-i18n="dashboard.automations">АВТОМАТИЗАЦІЇ</span><span data-i18n="dashboard.status">СТАТУС</span></div>
+              <div class="mock-row"><span class="row-icon row-green">S</span><div><b>Svitlo_Dnipro</b><small data-i18n="dashboard.sync">Синхронізація бази</small></div><span class="row-state" data-i18n="dashboard.active">Активно</span></div>
+              <div class="mock-row"><span class="row-icon row-blue">L</span><div><b>LeadGen pipeline</b><small data-i18n="dashboard.newLeads">Нові B2B-контакти</small></div><span class="row-state" data-i18n="dashboard.active">Активно</span></div>
+              <div class="mock-footer"><span><i aria-hidden="true"></i> <span data-i18n="dashboard.serverless">Serverless інфраструктура</span></span><span data-i18n="dashboard.zeroMonthly">0 ₴ / міс</span></div>
             </div>
           </div>
-          <div class="float-chip chip-speed"><span>⚡</span><div><b>&lt; 1 сек</b><small>завантаження</small></div></div>
-          <div class="float-chip chip-hosting"><span class="chip-check">✓</span><div><b>0 грн / міс</b><small>за хостинг</small></div></div>
-          <div class="visual-caption"><span>ЦИФРОВИЙ ПРОДУКТ</span><span>01 — 03</span></div>
+          <div class="float-chip chip-records island float-fast"><span class="chip-symbol">↗</span><div><b>22 000+</b><small data-i18n="hero.stat.records">об'єктів у базах</small></div></div>
+          <div class="float-chip chip-server island float-medium"><span class="chip-check">✓</span><div><b data-i18n="hero.stat.zero">0 грн / міс</b><small data-i18n="hero.stat.server">на сервер</small></div></div>
+          <div class="float-chip chip-niches island float-slow"><span class="chip-symbol chip-violet">◈</span><div><b data-i18n="hero.stat.niches">18 B2B-ніш</b><small data-i18n="hero.stat.auto">в автогенерації</small></div></div>
+          <div class="visual-caption"><span data-i18n="hero.caption.left">СИСТЕМИ, ЩО ПРАЦЮЮТЬ</span><span data-i18n="hero.caption.right">ДНІПРО · REMOTE</span></div>
         </div>
       </div>
-      <div class="container hero-bottom"><span>ПРАЦЮЄ НА РЕЗУЛЬТАТ</span><span>САЙТИ · БОТИ · MINI APPS</span></div>
+      <div class="container hero-bottom"><span data-i18n="hero.bottom.left">ПРОЄКТУЄМО ДЛЯ ЗРОСТАННЯ</span><span>WEB · AUTOMATION · DATA</span></div>
     </section>
 
-    <section class="section section-projects" id="projects">
+    <section class="quote-section" aria-label="Принцип роботи" data-i18n-aria-label="quote.one.label">
       <div class="container">
-        <div class="section-heading">
-          <div><p class="eyebrow"><span>02</span> ДОБІРКА РОБІТ</p><h2>Живі кейси <span class="text-gradient">та демо-проєкти</span></h2></div>
-          <p class="section-intro">Не просто макети — готові рішення, які вже можна відкрити та протестувати.</p>
+        <blockquote class="quote-banner island reveal">
+          <span class="quote-accent" aria-hidden="true"></span>
+          <div class="quote-copy">
+            <span class="quote-kicker" data-i18n="quote.one.kicker">MARKET REALITY // 01</span>
+            <p data-i18n="quote.one.text">«90% ринку продають вам красиві презентації та місяці пустих мітингів. Ми не граємо в корпоративний театр — ми викатуємо робочий код, який починає приносити ліди вже завтра.»</p>
+          </div>
+          <span class="quote-index" aria-hidden="true">01</span>
+        </blockquote>
+      </div>
+    </section>
+
+    <section class="section section-cases" id="cases">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div><p class="eyebrow"><span>02</span> <span data-i18n="cases.eyebrow">ВИБРАНІ ПРОЄКТИ</span></p><h2><span data-i18n="cases.title">Кейси та</span> <span class="text-gradient" data-i18n="cases.title.accent">власні продукти</span></h2></div>
+          <p class="section-intro" data-i18n="cases.intro">Робочі цифрові продукти, автоматизації та бізнес-системи — переходьте до демо.</p>
         </div>
         <div class="project-grid">
-          <article class="project-card project-svitlo">
+          <article class="project-card island reveal">
             <div class="project-art art-svitlo">
-              <div class="art-top"><span class="art-brand"><i></i> svitlo<span>_dnipro</span></span><span class="art-status">● ОНЛАЙН</span></div>
-              <div class="power-card"><small>ДО НАСТУПНОГО ВІДКЛЮЧЕННЯ</small><strong>02<span>:</span>48<span>:</span>16</strong><div class="power-track"><i></i></div><div class="power-foot"><span>ГРАФІК 18.2</span><span>ДНІПРО</span></div></div>
-              <div class="house-search"><span>⌕</span> Знайти свою адресу <b>↗</b></div>
-              <div class="art-glow"></div>
+              <div class="browser-frame">
+                <div class="browser-bar"><span class="browser-dots">● ● ●</span><span>svitlo-dnipro.app</span><span>↗</span></div>
+                <div class="preview-content preview-svitlo">
+                  <div class="preview-brand"><i></i> svitlo<span>_dnipro</span><b data-i18n="case1.preview.online">● ОНЛАЙН</b></div>
+                  <div class="power-card"><small data-i18n="case1.preview.nextOutage">ДО НАСТУПНОГО ВІДКЛЮЧЕННЯ</small><strong>02<span>:</span>48<span>:</span>16</strong><div class="power-track"><i></i></div><div class="power-foot"><span data-i18n="case1.preview.schedule">ГРАФІК 18.2</span><span data-i18n="case1.preview.city">ДНІПРО</span></div></div>
+                  <div class="house-search">⌕ <span data-i18n="case1.preview.search">Знайти свою адресу</span><b>↗</b></div>
+                </div>
+              </div>
+              <div class="phone-frame phone-svitlo" aria-hidden="true"><div class="phone-speaker"></div><div class="phone-screen"><small>SVITLO DNIPRO</small><strong data-i18n="case1.preview.lightOn">Світло є</strong><span data-i18n="case1.preview.nextOutageShort">Наступне відключення</span><b>02:48:16</b><i></i></div></div>
+              <span class="art-label" data-i18n="case1.artLabel">PRODUCT / MINI APP</span>
             </div>
             <div class="project-body">
-              <div class="project-index">КЕЙС 01 <span>TELEGRAM MINI APP</span></div>
-              <h3>Svitlo_Dnipro <span>— Telegram Mini App та PWA</span></h3>
-              <div class="tag-list"><span>Telegram WebApp</span><span>Python</span><span>22 000+ адрес</span></div>
-              <p>Міський сервіс графіків відключень світла у Дніпрі (ДТЕК 18 черг та ЦЕК) з пошуком за 22 000+ будинками, живим таймером, планувальником справ та Android APK.</p>
-              <a class="project-link" href="https://t.me/SvitloDnipro18_bot" target="_blank" rel="noreferrer">Відкрити живий сайт <span>↗</span></a>
+              <div class="project-index"><span data-i18n="case1.index">КЕЙС 01</span><span data-i18n="case1.category">FLAGSHIP PRODUCT</span></div>
+              <h3>Svitlo_Dnipro <span data-i18n="case1.title">— Telegram Mini App &amp; PWA</span></h3>
+              <p data-i18n="case1.description">Автономна екосистема моніторингу енергомереж Дніпра (ДТЕК та ЦЕК). Автопарсинг графіків кожні 30 хвилин через GitHub Actions, база на 22 000+ адрес, живий таймер, планувальник та власний Android APK менше 1 МБ.</p>
+              <div class="tag-list"><span data-i18n="case1.tag1">Telegram Mini App</span><span data-i18n="case1.tag2">Python Parser</span><span data-i18n="case1.tag3">GitHub Actions</span><span data-i18n="case1.tag4">PWA</span><span data-i18n="case1.tag5">Android APK</span></div>
+              <a class="project-link" href="https://t.me/SvitloDnipro18_bot" target="_blank" rel="noopener noreferrer"><span data-i18n="case1.link">Відкрити бота @SvitloDnipro18_bot</span><span>↗</span></a>
             </div>
           </article>
-          <article class="project-card project-cars">
+
+          <article class="project-card island reveal">
+            <div class="project-art art-leads">
+              <div class="browser-frame">
+                <div class="browser-bar"><span class="browser-dots">● ● ●</span><span>leads.mrjack.dev</span><span>↗</span></div>
+                <div class="preview-content preview-leads">
+                  <div class="crm-head"><b>LEADS<span>CRM</span></b><small data-i18n="case2.preview.workspace">WORKSPACE / SALES</small></div>
+                  <div class="crm-metrics"><span><small data-i18n="case2.preview.newLeads">НОВІ ЛІДИ</small><b>284 <i>+12%</i></b></span><span><small data-i18n="case2.preview.conversion">КОНВЕРСІЯ</small><b>8.6%</b></span></div>
+                  <div class="crm-row"><i></i><span data-i18n="case2.preview.row1">Автосервіс Дніпро</span><b data-i18n="case2.preview.new">NEW</b></div>
+                  <div class="crm-row"><i></i><span data-i18n="case2.preview.row2">Клініка здоров'я</span><b data-i18n="case2.preview.hot">HOT</b></div>
+                  <div class="crm-row"><i></i><span data-i18n="case2.preview.row3">Меблі та інтер'єр</span><b data-i18n="case2.preview.new">NEW</b></div>
+                </div>
+              </div>
+              <div class="phone-frame phone-leads" aria-hidden="true"><div class="phone-speaker"></div><div class="phone-screen"><small data-i18n="case2.preview.newLead">НОВИЙ ЛІД</small><strong>Auto Service</strong><span data-i18n="case2.preview.ready">Контакт готовий до роботи</span><b data-i18n="case2.preview.openCrm">Відкрити CRM ↗</b></div></div>
+              <span class="art-label" data-i18n="case2.artLabel">B2B SAAS / AUTOMATION</span>
+            </div>
+            <div class="project-body">
+              <div class="project-index"><span data-i18n="case2.index">КЕЙС 02</span><span data-i18n="case2.category">B2B SAAS / AUTOMATION</span></div>
+              <h3>MR. JACK // LEADS CRM <span data-i18n="case2.title">— B2B LeadGen система</span></h3>
+              <p data-i18n="case2.description">Закрита CRM-система для відділів продажів та команд лідогенерації. Хмарний автопарсинг Google Maps по 18 нішах бізнесу з фільтрацією компаній без сайту, вбудованими скриптами продажів та миттєвою передачею гарячих лідів у Telegram.</p>
+              <div class="tag-list"><span data-i18n="case2.tag1">B2B SaaS</span><span data-i18n="case2.tag2">Playwright Automation</span><span data-i18n="case2.tag3">CRM</span><span data-i18n="case2.tag4">Lead Generation</span></div>
+              <a class="project-link" href="https://sanatory333-rgb.github.io/leads-crm/" target="_blank" rel="noopener noreferrer"><span data-i18n="case2.link">Дивитися систему</span><span>↗</span></a>
+            </div>
+          </article>
+
+          <article class="project-card island reveal">
             <div class="project-art art-cars">
-              <div class="art-top"><span class="cars-logo">SALUTE<span>CARS</span><small>DNIPRO · AUTO</small></span><span class="cars-menu">☰</span></div>
-              <div class="car-copy"><small>АВТОМОБІЛЬ МРІЇ — БЛИЖЧЕ</small><strong>Знайди своє<br>наступне авто<span>.</span></strong><div class="car-button">ОБРАТИ АВТО <b>↗</b></div></div>
-              <div class="car-visual"><div class="car-silhouette"><i></i></div><div class="car-wheel wheel-a"></div><div class="car-wheel wheel-b"></div></div>
-              <div class="car-count">01 <span>/</span> 08</div>
+              <div class="browser-frame">
+                <div class="browser-bar"><span class="browser-dots">● ● ●</span><span>salutecars.dp</span><span>↗</span></div>
+                <div class="preview-content preview-cars">
+                  <div class="cars-logo">SALUTE<span>CARS</span><small>DNIPRO · AUTO</small></div>
+                  <div class="car-copy"><small data-i18n="case3.preview.tagline">АВТОМОБІЛЬ МРІЇ — БЛИЖЧЕ</small><strong><span data-i18n="case3.preview.title">Знайди своє наступне авто</span><span>.</span></strong><div class="car-button"><span data-i18n="case3.preview.button">ОБРАТИ АВТО</span><b>↗</b></div></div>
+                  <div class="car-visual"><div class="car-silhouette"></div><i></i><i></i></div>
+                </div>
+              </div>
+              <div class="phone-frame phone-cars" aria-hidden="true"><div class="phone-speaker"></div><div class="phone-screen"><small>SALUTE CARS</small><strong data-i18n="case3.preview.valuation">Оцінка авто</strong><span data-i18n="case3.preview.promise">Швидко. Прозоро. 24/7.</span><b data-i18n="case3.preview.calculate">Розрахувати ↗</b></div></div>
+              <span class="art-label" data-i18n="case3.artLabel">AUTO BUSINESS / E-COMMERCE</span>
             </div>
             <div class="project-body">
-              <div class="project-index">КЕЙС 02 <span>АВТОБІЗНЕС</span></div>
-              <h3>SaluteCars.dp <span>— Автомайданчик та автовикуп</span></h3>
-              <div class="tag-list"><span>Автобізнес</span><span>Адмінка з телефону</span><span>Telegram-ліди</span></div>
-              <p>Висококонверсійний сайт з фільтрами авто, формою оцінки автовикупу, викликом евакуатора 24/7 та закритим кабінетом власника для додавання авто з телефону за 30 секунд.</p>
-              <a class="project-link" href="https://sanatory333-rgb.github.io/salutecars-demo/" target="_blank" rel="noreferrer">Відкрити живий сайт <span>↗</span></a>
+              <div class="project-index"><span data-i18n="case3.index">КЕЙС 03</span><span data-i18n="case3.category">AUTO BUSINESS</span></div>
+              <h3>SaluteCars.dp <span data-i18n="case3.title">— Платформа автовикупу та каталогу</span></h3>
+              <p data-i18n="case3.description">Преміальний вебсервіс для автобізнесу та автовикупу 24/7. Мультифільтрація автопарку, калькулятор швидкої оцінки авто, виклик евакуатора та мобільна адмін-панель власника для керування каталогом зі смартфона.</p>
+              <div class="tag-list"><span data-i18n="case3.tag1">High-Conversion</span><span data-i18n="case3.tag2">Admin Panel</span><span data-i18n="case3.tag3">Telegram API</span><span data-i18n="case3.tag4">Mobile-First</span></div>
+              <a class="project-link" href="https://sanatory333-rgb.github.io/salutecars-demo/" target="_blank" rel="noopener noreferrer"><span data-i18n="case3.link">Відкрити демо</span><span>↗</span></a>
             </div>
           </article>
-          <article class="project-card project-master">
+
+          <article class="project-card island reveal">
             <div class="project-art art-master">
-              <div class="art-top"><span class="master-brand"><span>М</span> МАЙСТЕР <i>24/7</i></span><span class="master-menu">МЕНЮ <b>☰</b></span></div>
-              <div class="master-content"><div class="master-pill"><i></i> ВИЇЗД ПО ДНІПРУ</div><strong>Робимо<br>на совість<span>.</span></strong><p>Майстер поруч, коли це потрібно.</p><div class="master-price"><span>Вартість робіт від</span><b>500 ₴</b><span>↗</span></div></div>
-              <div class="tool-shape tool-one">⚒</div><div class="tool-shape tool-two">✳</div>
-              <div class="master-bottom"><span>ЕЛЕКТРИКА</span><span>САНТЕХНІКА</span><span>ЗВАРЮВАННЯ</span></div>
+              <div class="browser-frame">
+                <div class="browser-bar"><span class="browser-dots">● ● ●</span><span>master-dnipro.ua</span><span>↗</span></div>
+                <div class="preview-content preview-master">
+                  <div class="master-brand"><span>М</span> <span data-i18n="case4.preview.brand">МАЙСТЕР</span> <i>24/7</i></div>
+                  <div class="master-content"><div class="master-pill"><i></i> <span data-i18n="case4.preview.dispatch">ВИЇЗД ПО ДНІПРУ</span></div><strong><span data-i18n="case4.preview.headline">Робимо на совість</span><span>.</span></strong><p data-i18n="case4.preview.promise">Майстер поруч, коли це потрібно.</p><div class="master-price"><span data-i18n="case4.preview.price">Вартість робіт від</span><b>500 ₴</b></div></div>
+                  <div class="master-bottom"><span data-i18n="case4.preview.electric">ЕЛЕКТРИКА</span><span data-i18n="case4.preview.plumbing">САНТЕХНІКА</span><span data-i18n="case4.preview.welding">ЗВАРЮВАННЯ</span></div>
+                </div>
+              </div>
+              <div class="phone-frame phone-master" aria-hidden="true"><div class="phone-speaker"></div><div class="phone-screen"><small data-i18n="case4.preview.service">МАЙСТЕР ДНІПРО</small><strong data-i18n="case4.preview.mobileTitle">Виїзд 24/7</strong><span data-i18n="case4.preview.estimate">Кошторис за хвилину</span><b data-i18n="case4.preview.calculate">Розрахувати ↗</b></div></div>
+              <span class="art-label" data-i18n="case4.artLabel">LOCAL SERVICE / MULTI-NICHE</span>
             </div>
             <div class="project-body">
-              <div class="project-index">КЕЙС 03 <span>ПОСЛУГИ</span></div>
-              <h3>Майстер Дніпро 24/7 <span>— Сайт для послуг та бригад</span></h3>
-              <div class="tag-list"><span>Послуги</span><span>Калькулятор ціни</span><span>OLX-альтернатива</span></div>
-              <p>Універсальний сайт для майстрів: електрика, зварювання, сантехніка та покрівля. Перемикач ніш, прайс-лист, калькулятор вартості робіт і миттєва відправка заявок у Telegram/Viber.</p>
-              <a class="project-link" href="https://sanatory333-rgb.github.io/master-demo/" target="_blank" rel="noreferrer">Відкрити живий сайт <span>↗</span></a>
+              <div class="project-index"><span data-i18n="case4.index">КЕЙС 04</span><span data-i18n="case4.category">LOCAL SERVICE</span></div>
+              <h3>Майстер Дніпро 24/7 <span data-i18n="case4.title">— Мультинішовий сервіс</span></h3>
+              <p data-i18n="case4.description">Висококонверсійна система для сфери послуг із миттєвим перемиканням ніш: електрик, зварювальник, сантехнік та покрівля. Інтерактивний калькулятор кошторису та пряма лідогенерація у Telegram і Viber.</p>
+              <div class="tag-list"><span data-i18n="case4.tag1">Dynamic UI</span><span data-i18n="case4.tag2">Cost Calculator</span><span data-i18n="case4.tag3">Local SEO</span><span data-i18n="case4.tag4">LeadGen</span></div>
+              <a class="project-link" href="https://sanatory333-rgb.github.io/master-demo/" target="_blank" rel="noopener noreferrer"><span data-i18n="case4.link">Відкрити демо</span><span>↗</span></a>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section section-services" id="services">
+    <section class="quote-section" aria-label="Автоматизація та швидкість" data-i18n-aria-label="quote.two.label">
       <div class="container">
-        <div class="section-heading">
-          <div><p class="eyebrow"><span>03</span> ПРОСТО ТА ЧЕСНО</p><h2>Послуги та <span class="text-gradient">прозорі ціни</span></h2></div>
-          <p class="section-intro">Фіксована вартість до старту. Без прихованих платежів і щомісячних рахунків за хостинг.</p>
-        </div>
-        <div class="service-grid">
-          <article class="service-card">
-            <div class="service-top"><span class="service-number">01 / START</span><span class="service-icon">↗</span></div>
-            <div class="service-symbol symbol-web"><span>&lt;</span><i></i><span>/&gt;</span></div>
-            <h3>Сайт-візитка /<br>Лендінг для майстра</h3>
-            <p class="service-desc">Усе необхідне, щоб показати роботу та отримувати перші заявки.</p>
-            <div class="service-price">від <strong>2 700</strong> <span>грн</span></div>
-            <ul><li>Готовність за 1–2 дні</li><li>Прайс, фото робіт, кнопки зв'язку</li><li>Заявки в Telegram / Viber</li><li>Хостинг — 0 грн / міс</li></ul>
-            <a class="service-cta" href="#contact">Обговорити проєкт <span>↗</span></a>
-          </article>
-          <article class="service-card service-featured">
-            <div class="featured-label"><span></span> НАЙПОПУЛЯРНІШЕ</div>
-            <div class="service-top"><span class="service-number">02 / BUSINESS</span><span class="service-icon">↗</span></div>
-            <div class="service-symbol symbol-catalog"><span>▤</span><i></i><i></i></div>
-            <h3>Бізнес-сайт з<br>каталогом та адмінкою</h3>
-            <p class="service-desc">Зручне керування товарами, авто та цінами просто зі смартфона.</p>
-            <div class="service-price">від <strong>4 500</strong> <span>грн</span></div>
-            <ul><li>Готовність за 2–3 дні</li><li>Фільтри та зручний каталог</li><li>Керування з телефону, калькулятор</li><li>Хостинг — 0 грн / міс</li></ul>
-            <a class="service-cta" href="#contact">Обговорити проєкт <span>↗</span></a>
-          </article>
-          <article class="service-card">
-            <div class="service-top"><span class="service-number">03 / AUTOMATION</span><span class="service-icon">↗</span></div>
-            <div class="service-symbol symbol-bot"><span>✳</span><i></i><i></i><i></i></div>
-            <h3>Telegram-бот або<br>Mini App під ключ</h3>
-            <p class="service-desc">Автоматизуйте спілкування, заявки та повсякденні задачі бізнесу.</p>
-            <div class="service-price">від <strong>4 000</strong> <span>грн</span></div>
-            <ul><li>Автоматизація заявок</li><li>Парсинг і обробка даних</li><li>Зручне меню та інтеграція з сайтом</li><li>Запуск під ключ</li></ul>
-            <a class="service-cta" href="#contact">Обговорити проєкт <span>↗</span></a>
-          </article>
-        </div>
-        <p class="pricing-note"><span>✳</span> Точну вартість зафіксуємо до початку робіт — після короткого обговорення задачі.</p>
+        <blockquote class="quote-banner island reveal">
+          <span class="quote-accent" aria-hidden="true"></span>
+          <div class="quote-copy">
+            <span class="quote-kicker" data-i18n="quote.two.kicker">AUTOMATION IS LEVERAGE // 02</span>
+            <p data-i18n="quote.two.text">«Поки конкуренти зливають бюджети на ручну рутину і роздутий штат, правильний софт робить їхню роботу за 0 гривень на місяць. У цьому бізнесі виживає не найбільший, а найшвидший.»</p>
+          </div>
+          <span class="quote-index" aria-hidden="true">02</span>
+        </blockquote>
       </div>
     </section>
 
-    <section class="section section-benefits" id="benefits">
-      <div class="container benefits-layout">
-        <div class="benefits-heading">
-          <p class="eyebrow"><span>04</span> БЕЗ ЗАЙВОГО</p>
-          <h2>Чому вигідно<br>працювати <span class="text-gradient">зі мною</span></h2>
-          <p>Працюємо напряму, швидко та прозоро. Ваш проєкт — без посередників і зайвих витрат.</p>
-          <a class="text-link" href="#contact">Почати розмову <span>↗</span></a>
+    <section class="section section-solutions" id="solutions">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div><p class="eyebrow"><span>03</span> <span data-i18n="solutions.eyebrow">DIGITAL SYSTEMS FOR BUSINESS</span></p><h2><span data-i18n="solutions.title">B2B-рішення та</span> <span class="text-gradient" data-i18n="solutions.title.accent">компетенції</span></h2></div>
+          <p class="section-intro" data-i18n="solutions.intro">Від першої сторінки до автоматизованої системи — технології, що вирішують бізнес-задачі.</p>
         </div>
-        <div class="benefit-grid">
-          <article class="benefit-card"><span class="benefit-icon benefit-green">₴</span><span class="benefit-count">01</span><h3>Хостинг 0 грн/міс</h3><p>Жодних щомісячних платежів за розміщення сайту.</p><div class="benefit-decoration">0<span>₴</span></div></article>
-          <article class="benefit-card"><span class="benefit-icon benefit-amber">◉</span><span class="benefit-count">02</span><h3>Спочатку чернетка</h3><p>Спочатку показую, як виглядатиме сайт. Потім — оплата.</p><div class="benefit-decoration">PRE<br>VIEW</div></article>
-          <article class="benefit-card"><span class="benefit-icon benefit-blue">ϟ</span><span class="benefit-count">03</span><h3>Швидкість менше 1 сек</h3><p>Легкі сторінки без зайвого коду. Відкриваються миттєво.</p><div class="benefit-decoration">&lt;1<span>s</span></div></article>
-          <article class="benefit-card"><span class="benefit-icon benefit-purple">▣</span><span class="benefit-count">04</span><h3>Зручно з телефону</h3><p>Кожен сайт адаптований для мобільних і планшетів.</p><div class="benefit-decoration">100<span>%</span></div></article>
+        <div class="solution-grid">
+          <article class="solution-card island reveal"><span class="solution-index" data-i18n="solution1.badge">01 / CONVERSION</span><span class="solution-icon">↗</span><h3 data-i18n="solution1.title">High-Conversion лендінги</h3><p data-i18n="solution1.description">Продаючі сторінки від 2 днів із миттєвою відправкою лідів у Telegram та адаптацією під мобільний трафік.</p><span class="solution-foot" data-i18n="solution1.foot">LANDING · SEO · TELEGRAM</span></article>
+          <article class="solution-card island reveal"><span class="solution-index" data-i18n="solution2.badge">02 / TELEGRAM</span><span class="solution-icon">⌘</span><h3 data-i18n="solution2.title">Telegram Mini Apps та боти</h3><p data-i18n="solution2.description">Повноцінні вебдодатки всередині Telegram: автоматизація воронок, розсилки, прийом заявок і зручний self-service.</p><span class="solution-foot" data-i18n="solution2.foot">MINI APPS · BOTS · FUNNELS</span></article>
+          <article class="solution-card island reveal"><span class="solution-index" data-i18n="solution3.badge">03 / OPERATIONS</span><span class="solution-icon">▤</span><h3 data-i18n="solution3.title">Кастомні CRM та адмін-панелі</h3><p data-i18n="solution3.description">Керуйте контентом, цінами та замовленнями просто з телефону — без складних CMS і зайвих ліцензій.</p><span class="solution-foot" data-i18n="solution3.foot">CRM · ADMIN · DASHBOARDS</span></article>
+          <article class="solution-card island reveal"><span class="solution-index" data-i18n="solution4.badge">04 / DATA</span><span class="solution-icon">⌁</span><h3 data-i18n="solution4.title">Парсинг та аналітика даних</h3><p data-i18n="solution4.description">Збір B2B-баз із Google Maps та відкритих джерел, очищення даних й автоматичне оновлення 24/7 у хмарі.</p><span class="solution-foot" data-i18n="solution4.foot">DATA · LEADGEN · AUTOMATION</span></article>
         </div>
       </div>
     </section>
 
-    <section class="section section-contact" id="contact">
-      <div class="container contact-shell">
+    <section class="section section-architecture">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div><p class="eyebrow"><span>04</span> <span data-i18n="architecture.eyebrow">ENGINEERING / CORE ENGINE</span></p><h2><span data-i18n="architecture.title">Технологічний стек</span> <span class="text-gradient" data-i18n="architecture.title.accent">та архітектура</span></h2></div>
+          <p class="section-intro" data-i18n="architecture.intro">Інфраструктура, delivery та інтеграції спроєктовані для швидкості, надійності й оптимізації OPEX.</p>
+        </div>
+        <div class="solution-grid architecture-grid">
+          <article class="solution-card architecture-card island reveal">
+            <span class="solution-index" data-i18n="architecture1.badge">INFRASTRUCTURE // ZERO-COST OPEX</span><span class="solution-icon">⌘</span>
+            <h3 data-i18n="architecture1.title">Serverless-архітектура з нульовим OPEX (0 грн/міс)</h3>
+            <p data-i18n="architecture1.description">Проєктування високонавантажених статичних та гібридних систем на базі Edge-мереж і хмарних воркерів з Edge-кешуванням та Zero-Latency-доставкою. Гарантований аптайм 99.9%, миттєве завантаження (Time to First Byte &lt; 50ms) та повна відсутність щомісячних витрат клієнта на оренду серверів.</p>
+            <div class="architecture-tags"><span data-i18n="architecture1.tag1">Edge CDN</span><span data-i18n="architecture1.tag2">Cloud Workers</span><span data-i18n="architecture1.tag3">99.9% Uptime</span><span data-i18n="architecture1.tag4">Zero Hosting Cost</span></div>
+          </article>
+          <article class="solution-card architecture-card island reveal">
+            <span class="solution-index" data-i18n="architecture2.badge">DEVOPS // CI/CD PIPELINES</span><span class="solution-icon">↻</span>
+            <h3 data-i18n="architecture2.title">Автономні CI/CD пайплайни та Cron-воркери</h3>
+            <p data-i18n="architecture2.description">Налаштування безперервної інтеграції та фонових хмарних мікросервісів (GitHub Actions + Headless Chromium). Системи самостійно збирають, валідують та оновлюють комерційні бази даних 24/7 без участі людини.</p>
+            <div class="architecture-tags"><span data-i18n="architecture2.tag1">GitHub Actions</span><span data-i18n="architecture2.tag2">Headless Scraping</span><span data-i18n="architecture2.tag3">Auto-Deploy</span><span data-i18n="architecture2.tag4">24/7 Cron</span></div>
+          </article>
+          <article class="solution-card architecture-card island reveal">
+            <span class="solution-index" data-i18n="architecture3.badge">MOBILE FIRST // PWA &amp; APK</span><span class="solution-icon">▣</span>
+            <h3 data-i18n="architecture3.title">Офлайн-перші PWA та нативні WebView-збірки</h3>
+            <p data-i18n="architecture3.description">Перетворення вебплатформ на повноцінні мобільні додатки з розумним кешуванням (Service Workers) та миттєвим відгуком інтерфейсу навіть при нестабільному інтернеті. Скомпільовані Android APK розміром до 1 МБ.</p>
+            <div class="architecture-tags"><span data-i18n="architecture3.tag1">Service Worker</span><span data-i18n="architecture3.tag2">Offline-First</span><span data-i18n="architecture3.tag3">Android APK &lt; 1MB</span><span data-i18n="architecture3.tag4">60 FPS UI</span></div>
+          </article>
+          <article class="solution-card architecture-card island reveal">
+            <span class="solution-index" data-i18n="architecture4.badge">INTEGRATION // API &amp; LEAD ROUTING</span><span class="solution-icon">↗</span>
+            <h3 data-i18n="architecture4.title">Безшовний Lead-Routing та API-шлюзи</h3>
+            <p data-i18n="architecture4.description">API Webhooks для прямої інтеграції вебформ, калькуляторів та адмін-панелей із Telegram Bot API та хмарними БД. Миттєва маршрутизація гарячих B2B-заявок у месенджери відділу продажів без втрати трафіку та затримок.</p>
+            <div class="architecture-tags"><span data-i18n="architecture4.tag1">Telegram Bot API</span><span data-i18n="architecture4.tag2">Webhooks</span><span data-i18n="architecture4.tag3">Instant CRM Sync</span><span data-i18n="architecture4.tag4">Anti-Spam</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote-section quote-section-pricing" aria-label="Прагматичний підхід до розробки" data-i18n-aria-label="quote.three.label">
+      <div class="container">
+        <blockquote class="quote-banner island reveal">
+          <span class="quote-accent" aria-hidden="true"></span>
+          <div class="quote-copy">
+            <span class="quote-kicker" data-i18n="quote.three.kicker">BUILT FOR BUSINESS // 03</span>
+            <p data-i18n="quote.three.text">«Сайт заради галочки — це просто дорога візитівка в цифровому смітнику. Або інструмент працює на вашу касу 24/7, або в ньому немає жодного сенсу.»</p>
+          </div>
+          <span class="quote-index" aria-hidden="true">03</span>
+        </blockquote>
+      </div>
+    </section>
+
+    <section class="section section-pricing" id="pricing">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div><p class="eyebrow"><span>05</span> <span data-i18n="pricing.eyebrow">ПРОЗОРИЙ БЮДЖЕТ</span></p><h2><span data-i18n="pricing.title">Формати співпраці</span> <span class="text-gradient" data-i18n="pricing.title.accent">та тарифи</span></h2></div>
+          <p class="section-intro" data-i18n="pricing.intro">Зрозумілий обсяг, терміни та вартість до старту робіт. Без прихованих платежів.</p>
+        </div>
+        <div class="pricing-grid">
+          <article class="price-card island reveal">
+            <div class="price-top"><span data-i18n="pricing1.badge">01 / START</span><span class="price-icon">↗</span></div>
+            <h3><span data-i18n="pricing1.title">Швидкий старт</span> <span data-i18n="pricing1.subtitle">(Landing)</span></h3>
+            <p class="price-amount"><span data-i18n="pricing.from">від</span> <strong>2 700</strong> <span data-i18n="pricing.currency">грн</span></p>
+            <p class="price-term"><span data-i18n="pricing.term">ТЕРМІН</span> <span data-i18n="pricing1.duration">2–3 дні</span></p>
+            <ul><li data-i18n="pricing1.item1">Продаючий сайт під трафік</li><li data-i18n="pricing1.item2">Інтеграція заявок із Telegram</li><li data-i18n="pricing1.item3">Адаптивний дизайн для смартфонів</li><li data-i18n="pricing1.item4">0 грн/міс за хостинг</li></ul>
+            <button class="price-cta" type="button" data-open-dialog data-package="landing"><span data-i18n="pricing.cta">Обговорити пакет</span> <span>↗</span></button>
+          </article>
+          <article class="price-card price-featured island reveal">
+            <span class="featured-label"><i></i> <span data-i18n="pricing.featured">ДЛЯ ЗРОСТАННЯ</span></span>
+            <div class="price-top"><span data-i18n="pricing2.badge">02 / BUSINESS</span><span class="price-icon">▤</span></div>
+            <h3><span data-i18n="pricing2.title">Бізнес-система</span> <span data-i18n="pricing2.subtitle">(Site + Admin)</span></h3>
+            <p class="price-amount"><span data-i18n="pricing.from">від</span> <strong>6 500</strong> <span data-i18n="pricing.currency">грн</span></p>
+            <p class="price-term"><span data-i18n="pricing.term">ТЕРМІН</span> <span data-i18n="pricing2.duration">5–10 днів</span></p>
+            <ul><li data-i18n="pricing2.item1">Багатоблочний сайт або каталог</li><li data-i18n="pricing2.item2">Адмін-панель для керування зі смартфона</li><li data-i18n="pricing2.item3">Калькулятор послуг та заявок</li><li data-i18n="pricing2.item4">Базова SEO-оптимізація</li></ul>
+            <button class="price-cta" type="button" data-open-dialog data-package="business"><span data-i18n="pricing.cta">Обговорити пакет</span> <span>↗</span></button>
+          </article>
+          <article class="price-card island reveal">
+            <div class="price-top"><span data-i18n="pricing3.badge">03 / CUSTOM</span><span class="price-icon">⌘</span></div>
+            <h3><span data-i18n="pricing3.title">Custom B2B</span> <span data-i18n="pricing3.subtitle">/ CRM / Парсинг</span></h3>
+            <p class="price-amount"><span data-i18n="pricing.from">від</span> <strong>10 000</strong> <span data-i18n="pricing.currency">грн</span></p>
+            <p class="price-term"><span data-i18n="pricing.term">ТЕРМІН</span> <span data-i18n="pricing3.duration">індивідуально</span></p>
+            <ul><li data-i18n="pricing3.item1">Telegram Mini Apps та SaaS-рішення</li><li data-i18n="pricing3.item2">Кастомні CRM та адмін-панелі</li><li data-i18n="pricing3.item3">Автоматичний парсинг даних</li><li data-i18n="pricing3.item4">Складні API-інтеграції</li></ul>
+            <button class="price-cta" type="button" data-open-dialog data-package="custom"><span data-i18n="pricing.cta">Обговорити пакет</span> <span>↗</span></button>
+          </article>
+        </div>
+        <p class="pricing-note reveal">✳ <span data-i18n="pricing.note">Фінальну вартість фіксуємо після короткого брифу — до початку розробки.</span></p>
+      </div>
+    </section>
+
+    <section class="section section-process" id="process">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div><p class="eyebrow"><span>06</span> <span data-i18n="process.eyebrow">ВІД ІДЕЇ ДО ЗАПУСКУ</span></p><h2><span data-i18n="process.title">Як ми</span> <span class="text-gradient" data-i18n="process.title.accent">працюємо</span></h2></div>
+          <p class="section-intro" data-i18n="process.intro">Послідовний процес без зайвої бюрократії — з фокусом на ваш бізнес-результат.</p>
+        </div>
+        <div class="process-grid">
+          <article class="process-step island reveal"><span class="step-number">01</span><span class="step-line"></span><h3 data-i18n="process1.title">Аналіз ніші та прототип</h3><p data-i18n="process1.description">Уточнюємо цілі, аудиторію та створюємо структуру рішення.</p></article>
+          <article class="process-step island reveal"><span class="step-number">02</span><span class="step-line"></span><h3 data-i18n="process2.title">Розробка дизайну та коду</h3><p data-i18n="process2.description">Проєктуємо інтерфейс і збираємо швидкий адаптивний продукт.</p></article>
+          <article class="process-step island reveal"><span class="step-number">03</span><span class="step-line"></span><h3 data-i18n="process3.title">Інтеграція та тестування</h3><p data-i18n="process3.description">Підключаємо Telegram та перевіряємо роботу на мобільних пристроях.</p></article>
+          <article class="process-step island reveal"><span class="step-number">04</span><span class="step-line"></span><h3 data-i18n="process4.title">Деплой та запуск</h3><p data-i18n="process4.description">Публікуємо проєкт і налаштовуємо запуск із витратами 0 грн на сервер.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-team" id="core-squad">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div><p class="eyebrow"><span>07</span> <span data-i18n="team.eyebrow">FULL-CYCLE B2B DELIVERY // CORE SQUAD</span></p><h2><span data-i18n="team.title">Команда та</span> <span class="text-gradient" data-i18n="team.title.accent">продакшн-цикл</span></h2></div>
+          <p class="section-intro" data-i18n="team.intro">Компактна команда повного циклу: стратегія, інженерія, контроль якості та зростання продукту.</p>
+        </div>
+        <div class="team-grid">
+          <article class="team-card island reveal">
+            <div class="team-card-top"><span class="team-avatar">J<span>.</span></span><span class="team-role" data-i18n="team1.role">FOUNDER &amp; LEAD PRODUCT ARCHITECT</span></div>
+            <h3><span data-i18n="team1.name">Mr. Jack</span> <span>@MrJackq</span></h3>
+            <p data-i18n="team1.description">Архітектура високонавантажених вебсистем, B2B-автоматизація, парсинг даних та AI-driven розробка. Перетворюю бізнес-ідею на працюючий комерційний актив за 48 годин без роздутих бюджетів.</p>
+            <div class="team-card-foot"><span data-i18n="team1.foot">PRODUCT ARCHITECTURE</span><span>01 / 03</span></div>
+          </article>
+          <article class="team-card island reveal">
+            <div class="team-card-top"><span class="team-avatar avatar-qa">QA</span><span class="team-role" data-i18n="team2.role">QA &amp; MOBILE UX ENGINEER</span></div>
+            <h3 data-i18n="team2.name">Mobile Core QA</h3>
+            <p data-i18n="team2.description">Стрес-тестування інтерфейсів, перевірка кросбраузерності, оптимізація 60 FPS анімацій та верифікація воронок конверсії на реальних iOS та Android-пристроях до виходу в прод.</p>
+            <div class="team-card-foot"><span data-i18n="team2.foot">QUALITY / MOBILE UX</span><span>02 / 03</span></div>
+          </article>
+          <article class="team-card island reveal">
+            <div class="team-card-top"><span class="team-avatar avatar-media">GM</span><span class="team-role" data-i18n="team3.role">MEDIA &amp; TRAFFIC PRODUCTION</span></div>
+            <h3 data-i18n="team3.name">Growth &amp; Media Unit</h3>
+            <p data-i18n="team3.description">Пакування IT-продуктів у динамічний відеоконтент (Reels / TikTok / Shorts), візуальний сторітелінг та прогрів B2B-аудиторії для максимального охоплення й вхідного трафіку.</p>
+            <div class="team-card-foot"><span data-i18n="team3.foot">GROWTH / MEDIA</span><span>03 / 03</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-career" id="careers">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div>
+            <p class="eyebrow"><span>08</span> <span data-i18n="career.eyebrow">CAREERS &amp; PARTNERSHIPS // JOIN THE SQUAD</span></p>
+            <h2><span data-i18n="career.title">Кар'єра та партнерство</span> <span class="text-gradient" data-i18n="career.title.accent">JOIN THE SQUAD</span></h2>
+          </div>
+          <p class="section-intro" data-i18n="career.intro">Зростаємо через результат: відкриті до сильних переговорників і розробників, які швидко перетворюють можливості на релізи.</p>
+        </div>
+        <div class="career-grid">
+          <article class="career-card island reveal">
+            <div class="career-card-head">
+              <span class="career-badge" data-i18n="career1.badge">REMOTE // REVENUE SHARE 30%</span>
+              <span class="career-index">ROLE // 01</span>
+            </div>
+            <h3 data-i18n="career1.title">B2B Sales &amp; Outbound Manager (Холодний лідогенератор)</h3>
+            <p data-i18n="career1.description">Шукаємо амбітних переговорників для масштабування B2B-напрямку. Ніякої рутини з пошуком клієнтів: ми видаємо доступ до нашої закритої CRM-системи зі свіжою базою гарячих бізнесів без сайтів, готові скрипти та працюючі демо-продукти. Твоє завдання — вийти на ЛПР (дзвінки / Telegram / Viber) і закрити угоду.</p>
+            <ul class="career-terms">
+              <li data-i18n="career1.term1">Чесні 30% від кожного закритого чеку (1 200 – 4 000+ грн з однієї угоди)</li>
+              <li data-i18n="career1.term2">Готова автооновлювана база лідів (Leads CRM) та портфоліо живих кейсів</li>
+              <li data-i18n="career1.term3">Вільний графік, робота 100% віддалено, миттєві виплати після оплати клієнта</li>
+            </ul>
+            <a class="button button-outline career-cta" href="https://t.me/MrJackq?text=%D0%9F%D1%80%D0%B8%D0%B2%D1%96%D1%82!%20%D0%A6%D1%96%D0%BA%D0%B0%D0%B2%D0%B8%D1%82%D1%8C%20%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D1%96%D1%8F%20B2B%20Sales%20Manager%20%2830%25%29" target="_blank" rel="noopener noreferrer"><span data-i18n="career1.cta">Відгукнутися в Telegram</span><span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="career-card island reveal">
+            <div class="career-card-head">
+              <span class="career-badge" data-i18n="career2.badge">TECH UNIT // AI-DRIVEN DEV</span>
+              <span class="career-index">ROLE // 02</span>
+            </div>
+            <h3 data-i18n="career2.title">Vibe-Coder / AI Full-Stack Developer</h3>
+            <p data-i18n="career2.description">Шукаємо швидких розробників нової формації (Cursor / GitHub Copilot / Claude), які вміють збирати High-Conversion лендінги, Telegram-ботів та парсери без зайвої бюрократії. Нам не важливі дипломи — важливі швидкість, чистий UI, адаптивність та вміння доводити продукт до ідеалу.</p>
+            <ul class="career-terms">
+              <li data-i18n="career2.term1">Оплата за кожен закритий проєкт або партнерський відсоток від замовлення</li>
+              <li data-i18n="career2.term2">Робота над реальними комерційними кейсами та власними SaaS-продуктами</li>
+              <li data-i18n="career2.term3">Повна свобода дій, фокус на швидкість релізу (MVP за 24–48 годин)</li>
+            </ul>
+            <a class="button button-outline career-cta" href="https://t.me/MrJackq?text=%D0%9F%D1%80%D0%B8%D0%B2%D1%96%D1%82!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B2%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D1%83%20%D1%8F%D0%BA%20Vibe-Coder%20%2F%20AI%20Developer" target="_blank" rel="noopener noreferrer"><span data-i18n="career2.cta">Подати заявку в @MrJackq</span><span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-contact" id="contacts">
+      <div class="container contact-shell island reveal">
         <div class="contact-copy">
-          <p class="eyebrow"><span>05</span> ЧАС ЗАПУСТИТИ ІДЕЮ</p>
-          <h2>Замовити проєкт<br><span class="text-gradient">або безкоштовний макет</span></h2>
-          <p>Коротко розкажіть про бізнес — і я запропоную рішення, яке підійде саме вам.</p>
-          <div class="contact-note"><span class="note-icon">✳</span><span>Безкоштовна консультація<br><b>Відповім особисто в Telegram</b></span></div>
+          <p class="eyebrow"><span>09</span> <span data-i18n="contact.eyebrow">ВАШ НАСТУПНИЙ КРОК</span></p>
+          <h2><span data-i18n="contact.title">Перетворімо бізнес-задачу</span> <span class="text-gradient" data-i18n="contact.title.accent">на робоче рішення</span></h2>
+          <p data-i18n="contact.description">Розкажіть про нішу та цілі — запропоную формат, терміни й прозорий бюджет для вашого проєкту.</p>
+          <div class="contact-links">
+            <a href="https://t.me/MrJackq" target="_blank" rel="noopener noreferrer"><span data-i18n="contact.telegram.label">TELEGRAM / ОБГОВОРИТИ ПРОЄКТ</span><b>@MrJackq ↗</b></a>
+            <a href="https://t.me/SvitloDnipro18_bot" target="_blank" rel="noopener noreferrer"><span data-i18n="contact.product.label">ВЛАСНИЙ ПРОДУКТ</span><b>@SvitloDnipro18_bot ↗</b></a>
+          </div>
         </div>
-        <form class="contact-form" id="contact-form">
-          <div class="form-heading"><span>ВАШ ПРОЄКТ</span><span>01 — 03</span></div>
-          <label for="name">Ваше ім'я</label>
-          <input id="name" name="name" type="text" placeholder="Як до вас звертатись?" autocomplete="name" required>
-          <label for="niche">Ніша бізнесу</label>
-          <input id="niche" name="niche" type="text" placeholder="Наприклад, автосервіс" required>
-          <label for="contact-detail">Телефон або @Telegram</label>
-          <input id="contact-detail" name="contact" type="text" placeholder="+380 або @username" autocomplete="tel" required>
-          <button class="button button-primary form-submit" type="submit">Отримати консультацію <span>↗</span></button>
-          <p class="form-privacy">Натискаючи кнопку, ви відкриєте Telegram із готовим повідомленням.</p>
-        </form>
+        <div class="contact-action">
+          <span class="contact-orb" aria-hidden="true">J<span>.</span></span>
+          <p data-i18n="contact.action.title">Є задача для автоматизації?</p>
+          <button class="button button-primary" type="button" data-open-dialog><span data-i18n="contact.action.button">Залишити заявку</span> <span aria-hidden="true">↗</span></button>
+          <small data-i18n="contact.action.note">Заявка відкриється готовим повідомленням у Telegram.</small>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <a class="brand" href="#top"><span class="brand-mark">J<span>.</span></span><span class="brand-name">MR. JACK <i>//</i> DEV</span></a>
-      <span class="footer-copy">РОЗРОБЛЕНО З УВАГОЮ ДО ДЕТАЛЕЙ <i>© 2026</i></span>
-      <a class="footer-telegram" href="https://t.me/MrJackq" target="_blank" rel="noreferrer">TELEGRAM <span>↗</span></a>
+      <a class="brand" href="#top" aria-label="MR. JACK // DEV — на початок" data-i18n-aria-label="brand.home"><span class="brand-mark" aria-hidden="true">J<span>.</span></span><span class="brand-name">MR. JACK <i>//</i> DEV</span></a>
+      <span class="footer-copy"><span data-i18n="footer.copy">B2B DIGITAL PRODUCTS · ДНІПРО / REMOTE</span> <i>© 2026</i></span>
+      <nav class="footer-nav" aria-label="Навігація футера" data-i18n-aria-label="nav.footer.label"><a href="#careers" data-i18n="nav.vacancies">Вакансії</a></nav>
+      <a class="footer-telegram" href="https://t.me/MrJackq" target="_blank" rel="noopener noreferrer"><span data-i18n="footer.telegram">TELEGRAM</span> <span>↗</span></a>
     </div>
   </footer>
+
+  <dialog class="request-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-shell">
+      <button class="dialog-close" type="button" aria-label="Закрити форму" data-i18n-aria-label="form.close">×</button>
+      <p class="eyebrow"><span data-i18n="form.eyebrow.tag">LET'S BUILD</span> <span data-i18n="form.eyebrow">/ B2B PROJECT REQUEST</span></p>
+      <h2 id="dialog-title"><span data-i18n="form.title">Розкажіть про</span> <span class="text-gradient" data-i18n="form.title.accent">ваш проєкт</span></h2>
+      <p class="dialog-intro" data-i18n="form.intro">Заповніть коротку форму — підготуємо повідомлення для Telegram.</p>
+      <form class="contact-form" id="contact-form">
+        <label for="name" data-i18n="form.name.label">Ваше ім'я</label>
+        <input id="name" name="name" type="text" placeholder="Як до вас звертатися?" data-i18n-placeholder="form.name.placeholder" autocomplete="name" required>
+        <label for="niche" data-i18n="form.niche.label">Ніша бізнесу</label>
+        <input id="niche" name="niche" type="text" placeholder="Наприклад, автобізнес" data-i18n-placeholder="form.niche.placeholder" required>
+        <label for="contact-detail" data-i18n="form.contact.label">Контакт для зв'язку</label>
+        <input id="contact-detail" name="contact" type="text" placeholder="@Telegram або телефон" data-i18n-placeholder="form.contact.placeholder" autocomplete="tel" required>
+        <label for="package" data-i18n="form.package.label">Формат співпраці</label>
+        <select id="package" name="package" required>
+          <option value="" selected disabled data-i18n="form.package.prompt">Оберіть пакет</option>
+          <option value="landing" data-i18n="package.landing">Швидкий старт (Landing)</option>
+          <option value="business" data-i18n="package.business">Бізнес-система (Site + Admin)</option>
+          <option value="custom" data-i18n="package.custom">Custom B2B / CRM / Парсинг</option>
+          <option value="consultation" data-i18n="package.consultation">Потрібна консультація</option>
+        </select>
+        <button class="button button-primary form-submit" type="submit"><span data-i18n="form.submit">Надіслати заявку в Telegram</span> <span>↗</span></button>
+        <p class="form-privacy" data-i18n="form.privacy">Telegram відкриється з уже підготовленим текстом заявки.</p>
+      </form>
+    </div>
+  </dialog>
   <div class="toast" role="status" aria-live="polite"></div>
-  <script src="script.js"></script>
 </body>
 </html>
