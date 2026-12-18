@@ -473,8 +473,7 @@
       const canvas = document.getElementById("force-snow");
       const context = canvas.getContext("2d");
       const flakes = [];
-      const flakeCount = 65;
-      let pixelRatio = 1;
+      let animationFrame = 0;
 
       canvas.style.position = "fixed";
       canvas.style.top = "0";
@@ -485,17 +484,18 @@
       canvas.style.zIndex = "9998";
 
       function resizeCanvas() {
-        pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = Math.round(window.innerWidth * pixelRatio);
-        canvas.height = Math.round(window.innerHeight * pixelRatio);
-        context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const flakeCount = window.innerWidth < 768 ? 25 : 65;
+        while (flakes.length < flakeCount) flakes.push(createFlake());
+        flakes.length = flakeCount;
       }
 
       function createFlake() {
         return {
           x: Math.random() * window.innerWidth,
           y: Math.random() * window.innerHeight,
-          size: 1.5 + Math.random() * 2,
+          size: 1.5 + Math.random() * 1.5,
           opacity: 0.35 + Math.random() * 0.35,
           speedY: 0.7 + Math.random() * 1.1,
           sway: 8 + Math.random() * 18,
@@ -503,13 +503,12 @@
         };
       }
 
-      for (let i = 0; i < flakeCount; i += 1) {
-        flakes.push(createFlake());
-      }
-
       function animate() {
-        context.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        animationFrame = 0;
+        if (document.hidden) return;
 
+        context.clearRect(0, 0, canvas.width, canvas.height);
+        context.fillStyle = "#e2f1ff";
         flakes.forEach((flake) => {
           flake.y += flake.speedY;
           if (flake.y > window.innerHeight + flake.size) {
@@ -519,19 +518,24 @@
 
           const x = flake.x + Math.sin(flake.phase + flake.y / 70) * flake.sway;
           context.globalAlpha = flake.opacity;
-          context.fillStyle = "#e2f1ff";
-          context.beginPath();
-          context.arc(x, flake.y, flake.size / 2, 0, Math.PI * 2);
-          context.fill();
+          context.fillRect(x, flake.y, flake.size, flake.size);
         });
 
         context.globalAlpha = 1;
-        window.requestAnimationFrame(animate);
+        animationFrame = window.requestAnimationFrame(animate);
       }
 
       resizeCanvas();
       window.addEventListener("resize", resizeCanvas, { passive: true });
-      window.requestAnimationFrame(animate);
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          if (animationFrame) window.cancelAnimationFrame(animationFrame);
+          animationFrame = 0;
+        } else if (!animationFrame) {
+          animationFrame = window.requestAnimationFrame(animate);
+        }
+      });
+      if (!document.hidden) animationFrame = window.requestAnimationFrame(animate);
     })();
   </script>
 </body>

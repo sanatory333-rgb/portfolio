@@ -912,26 +912,32 @@ if (menuToggle && mainNav) {
 const scrollCards = [...document.querySelectorAll(
   ".project-card.island, .solution-card.island, .price-card.island, .process-step.island, .team-card.island, .career-card.island, .quote-banner.island, .contact-shell.island",
 )];
-const scrollCardStates = scrollCards.map((element) => {
-  element.classList.add("scroll-card");
-  return {
-    element,
-    x: 0,
-    opacity: 1,
-    scale: 1,
-    tiltX: 0,
-    tiltY: 0,
-    targetTiltX: 0,
-    targetTiltY: 0,
-  };
-});
-const scrollCardStateByElement = new Map(
-  scrollCardStates.map((state) => [state.element, state]),
-);
+scrollCards.forEach((card) => card.classList.add("scroll-card"));
 const revealElements = [...document.querySelectorAll(".reveal")]
   .filter((element) => !element.classList.contains("scroll-card"));
 
 if ("IntersectionObserver" in window) {
+  const scrollCardObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.remove("scroll-card--exit-up");
+        entry.target.classList.add("is-visible");
+        return;
+      }
+
+      entry.target.classList.remove("is-visible");
+      const topBoundary = entry.rootBounds
+        ? entry.rootBounds.top
+        : window.innerHeight * 0.3;
+      entry.target.classList.toggle(
+        "scroll-card--exit-up",
+        entry.boundingClientRect.bottom < topBoundary,
+      );
+    });
+  }, { rootMargin: "-30% 0px -30% 0px" });
+
+  scrollCards.forEach((card) => scrollCardObserver.observe(card));
+
   const revealObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
@@ -945,120 +951,29 @@ if ("IntersectionObserver" in window) {
     revealObserver.observe(element);
   });
 } else {
+  scrollCards.forEach((card) => card.classList.add("is-visible"));
   revealElements.forEach((element) => element.classList.add("is-visible"));
 }
 
-let lastAnimationFrameTime = 0;
-let animationFrame = 0;
-
-function smoothStep(value) {
-  const progress = Math.max(0, Math.min(1, value));
-  return progress * progress * (3 - 2 * progress);
-}
-
-function updateScrollCards(timestamp) {
-  const viewportHeight = window.innerHeight;
-  const amplitude = window.innerWidth < 768 ? 80 : 160;
-  const frameFactor = lastAnimationFrameTime
-    ? 1 - Math.exp(-Math.min(timestamp - lastAnimationFrameTime, 50) / 80)
-    : 0.18;
-
-  scrollCardStates.forEach((state) => {
-    let targetX = 0;
-    let targetOpacity = 1;
-    let targetScale = 1;
-
-    const bounds = state.element.getBoundingClientRect();
-    const centerY = bounds.top + bounds.height / 2;
-
-    if (centerY > viewportHeight * 0.7) {
-      const progress = smoothStep((centerY - viewportHeight * 0.7) / (viewportHeight * 0.45));
-      targetX = -amplitude * progress;
-      targetOpacity = 1 - 0.85 * progress;
-      targetScale = 1 - 0.04 * progress;
-    } else if (centerY < viewportHeight * 0.3) {
-      const progress = smoothStep((viewportHeight * 0.3 - centerY) / (viewportHeight * 0.45));
-      targetX = amplitude * progress;
-      targetOpacity = 1 - 0.85 * progress;
-      targetScale = 1 - 0.04 * progress;
-    }
-
-    state.x += (targetX - state.x) * frameFactor;
-    state.opacity += (targetOpacity - state.opacity) * frameFactor;
-    state.scale += (targetScale - state.scale) * frameFactor;
-    state.tiltX += (state.targetTiltX - state.tiltX) * frameFactor;
-    state.tiltY += (state.targetTiltY - state.tiltY) * frameFactor;
-
-    state.element.style.setProperty("--scroll-x", `${state.x.toFixed(2)}px`);
-    state.element.style.setProperty("--scroll-opacity", state.opacity.toFixed(3));
-    state.element.style.setProperty("--scroll-scale", state.scale.toFixed(4));
-    state.element.style.setProperty("--tilt-x", `${state.tiltX.toFixed(2)}deg`);
-    state.element.style.setProperty("--tilt-y", `${state.tiltY.toFixed(2)}deg`);
-
-  });
-}
-
-function scheduleAnimation() {
-  if (!animationFrame && !document.hidden) {
-    animationFrame = window.requestAnimationFrame(animateFrame);
-  }
-}
-
-function animateFrame(timestamp) {
-  animationFrame = 0;
-  if (document.hidden) return;
-
-  updateScrollCards(timestamp);
-  lastAnimationFrameTime = timestamp;
-  scheduleAnimation();
-}
-
-window.addEventListener("scroll", scheduleAnimation, { passive: true });
-window.addEventListener("resize", scheduleAnimation);
-
-const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches
+  && !window.matchMedia("(pointer: coarse)").matches;
 if (canHover) {
   document.querySelectorAll(".island").forEach((card) => {
     card.addEventListener("pointermove", (event) => {
       const bounds = card.getBoundingClientRect();
       const pointerX = event.clientX - bounds.left;
       const pointerY = event.clientY - bounds.top;
-      const normalizedX = pointerX / bounds.width - 0.5;
-      const normalizedY = pointerY / bounds.height - 0.5;
 
       card.style.setProperty("--spot-x", `${pointerX}px`);
       card.style.setProperty("--spot-y", `${pointerY}px`);
-      const state = scrollCardStateByElement.get(card);
-      if (state) {
-        state.targetTiltX = normalizedY * -3;
-        state.targetTiltY = normalizedX * 3;
-        scheduleAnimation();
-      }
     });
 
     card.addEventListener("pointerleave", () => {
       card.style.removeProperty("--spot-x");
       card.style.removeProperty("--spot-y");
-      const state = scrollCardStateByElement.get(card);
-      if (state) {
-        state.targetTiltX = 0;
-        state.targetTiltY = 0;
-        scheduleAnimation();
-      }
     });
   });
 }
-
-document.addEventListener("visibilitychange", () => {
-  if (document.hidden) {
-    if (animationFrame) window.cancelAnimationFrame(animationFrame);
-    animationFrame = 0;
-    lastAnimationFrameTime = 0;
-  } else {
-    scheduleAnimation();
-  }
-});
-scheduleAnimation();
 
 const requestDialog = document.querySelector(".request-dialog");
 const requestForm = document.querySelector("#contact-form");
