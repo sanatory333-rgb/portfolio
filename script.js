@@ -1,3 +1,17 @@
+if ("scrollRestoration" in history) {
+  history.scrollRestoration = "manual";
+}
+
+window.scrollTo(0, 0);
+window.addEventListener("load", () => {
+  if (!window.location.hash) {
+    window.scrollTo(0, 0);
+  }
+});
+window.addEventListener("beforeunload", () => {
+  window.scrollTo(0, 0);
+});
+
 const sharedTechnicalTerms = {
   "hero.eyebrow": "B2B WEB DEVELOPMENT & AUTOMATION",
   "case1.artLabel": "PRODUCT / MINI APP",

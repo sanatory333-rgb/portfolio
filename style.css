@@ -159,10 +159,10 @@ h1 { max-width: 670px; margin-bottom: 20px; font-size: clamp(38px, 4.25vw, 61px)
 
 .solution-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .architecture-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.solution-card { min-height: 232px; overflow: hidden; padding: 20px 18px 17px; border-radius: 10px; transition: transform .6s cubic-bezier(.2, .7, .2, 1), opacity .6s ease; }.solution-card:hover, .price-card:hover, .process-step:hover { border-color: rgba(103, 227, 177, .25); }
-.architecture-card { min-height: 270px; padding: 23px 22px 20px; }.architecture-card h3 { max-width: 90%; margin: 31px 0 10px; font-size: 18px; }.architecture-card p { max-width: 540px; font-size: 10px; line-height: 1.8; }.architecture-tags { position: relative; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 15px; }.architecture-tags span { padding: 5px 7px; border: 1px solid rgba(255, 255, 255, .08); border-radius: 4px; color: #a2abb8; font: 7px var(--mono); }
+.solution-card { min-height: 100%; overflow: hidden; padding: 20px 18px 17px; border-radius: 10px; transition: transform .6s cubic-bezier(.2, .7, .2, 1), opacity .6s ease; }.solution-card:hover, .price-card:hover, .process-step:hover { border-color: rgba(103, 227, 177, .25); }
+.architecture-card { min-height: 100%; padding: 23px 22px 20px; }.architecture-card h3 { max-width: 90%; margin: 31px 0 10px; font-size: 18px; }.architecture-card p { max-width: 540px; font-size: 10px; line-height: 1.8; }.architecture-tags { position: relative; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 15px; }.architecture-tags span { padding: 5px 7px; border: 1px solid rgba(255, 255, 255, .08); border-radius: 4px; color: #a2abb8; font: 7px var(--mono); }
 .team-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.team-card { min-width: 0; min-height: 292px; display: flex; flex-direction: column; padding: 22px 20px 17px; overflow: hidden; border-radius: 10px; transition: transform .6s cubic-bezier(.2, .7, .2, 1), opacity .6s ease; }
+.team-card { min-width: 0; min-height: 100%; display: flex; flex-direction: column; padding: 22px 20px 17px; overflow: hidden; border-radius: 10px; transition: transform .6s cubic-bezier(.2, .7, .2, 1), opacity .6s ease; }
 .team-card:hover { border-color: rgba(103, 227, 177, .25); }
 .team-card-top { position: relative; z-index: 1; display: flex; align-items: center; gap: 11px; min-height: 42px; }
 .team-avatar { width: 39px; height: 39px; display: grid; flex: 0 0 39px; place-items: center; border: 1px solid rgba(103, 227, 177, .24); border-radius: 10px; background: linear-gradient(145deg, rgba(103, 227, 177, .15), rgba(103, 227, 177, .035)); color: #dff9ee; font: 600 15px var(--display); }
@@ -185,7 +185,7 @@ h1 { max-width: 670px; margin-bottom: 20px; font-size: clamp(38px, 4.25vw, 61px)
 .career-terms li { position: relative; padding-left: 18px; color: #aab1bd; font-size: 9px; line-height: 1.65; }
 .career-terms li::before { position: absolute; top: 0; left: 0; color: var(--green); content: "✓"; font-size: 10px; }
 .career-cta { position: relative; z-index: 1; width: fit-content; min-height: 42px; margin-top: auto; border-color: rgba(103, 227, 177, .22); font-size: 10px; }
-.solution-index { color: #84909e; font: 7px var(--mono); letter-spacing: .08em; }.solution-icon { position: absolute; top: 17px; right: 17px; color: var(--green); font: 20px var(--display); }.solution-card h3 { position: relative; margin: 35px 0 9px; font-size: 16px; line-height: 1.3; letter-spacing: -.04em; }.solution-card p { position: relative; margin: 0; color: var(--muted); font-size: 9px; line-height: 1.75; }.solution-foot { position: absolute; bottom: 15px; left: 18px; color: #65707d; font: 6px var(--mono); letter-spacing: .04em; }
+.solution-index { color: #84909e; font: 7px var(--mono); letter-spacing: .08em; }.solution-icon { position: absolute; top: 17px; right: 17px; color: var(--green); font: 20px var(--display); }.solution-card h3 { position: relative; margin: 35px 0 9px; font-size: 16px; line-height: 1.3; letter-spacing: -.04em; }.solution-card p { position: relative; margin: 0; color: var(--muted); font-size: 9px; line-height: 1.75; }.solution-foot { color: #65707d; font: 6px var(--mono); letter-spacing: .04em; }
 
 .section-pricing { background: transparent; }
 .pricing-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
@@ -199,7 +199,7 @@ h1 { max-width: 670px; margin-bottom: 20px; font-size: clamp(38px, 4.25vw, 61px)
 .pricing-note { margin: 20px 0 0; color: #818b98; text-align: center; font-size: 9px; }
 
 .process-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-.process-step { min-height: 185px; padding: 19px 17px; border-radius: 9px; transition: transform .6s cubic-bezier(.2, .7, .2, 1), opacity .6s ease; }.step-number { position: relative; z-index: 1; color: var(--green); font: 18px var(--mono); }.step-line { position: absolute; top: 32px; right: 16px; left: 66px; height: 1px; background: linear-gradient(90deg, rgba(103, 227, 177, .35), transparent); }.process-step h3 { position: relative; margin: 26px 0 8px; font-size: 14px; line-height: 1.35; letter-spacing: -.035em; }.process-step p { position: relative; margin: 0; color: var(--muted); font-size: 9px; line-height: 1.7; }
+.process-step { min-height: 100%; padding: 19px 17px; border-radius: 9px; transition: transform .6s cubic-bezier(.2, .7, .2, 1), opacity .6s ease; }.step-number { position: relative; z-index: 1; color: var(--green); font: 18px var(--mono); }.step-line { position: absolute; top: 32px; right: 16px; left: 66px; height: 1px; background: linear-gradient(90deg, rgba(103, 227, 177, .35), transparent); }.process-step h3 { position: relative; margin: 26px 0 8px; font-size: 14px; line-height: 1.35; letter-spacing: -.035em; }.process-step p { position: relative; margin: 0; color: var(--muted); font-size: 9px; line-height: 1.7; }
 
 .section-contact { padding-top: 72px; padding-bottom: 82px; }
 .contact-shell { display: grid; grid-template-columns: 1fr .68fr; align-items: center; gap: 70px; padding: 44px; overflow: hidden; border-radius: 13px; background: radial-gradient(ellipse at 0% 100%, rgba(103, 227, 177, .075), transparent 45%), linear-gradient(135deg, #141720, #10131a); }
@@ -229,8 +229,8 @@ h1 { max-width: 670px; margin-bottom: 20px; font-size: clamp(38px, 4.25vw, 61px)
   .main-nav { gap: 16px; }.main-nav a { font-size: 10px; }
   .hero { padding-top: 90px; }.hero-grid { grid-template-columns: 1fr .9fr; gap: 20px; }.hero-visual { min-height: 420px; }.chip-records { right: -3px; }.chip-server { left: -3px; }
   .project-art { height: 245px; padding: 15px; }.browser-frame { width: 79%; }.project-body { padding-inline: 17px; }.project-body h3 { font-size: 17px; }.project-body > p { min-height: 118px; }
-  .solution-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }.solution-card { min-height: 210px; }.architecture-card { min-height: 270px; }
-  .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }.team-card { min-height: 275px; }
+  .solution-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }.solution-card { min-height: 100%; }.architecture-card { min-height: 100%; }
+  .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }.team-card { min-height: 100%; }
   .career-card { padding: 21px; }.career-card h3 { font-size: 17px; }.career-card > p { font-size: 9px; }
   .contact-shell { gap: 35px; padding: 34px; }
 }
@@ -244,10 +244,10 @@ h1 { max-width: 670px; margin-bottom: 20px; font-size: clamp(38px, 4.25vw, 61px)
   .hero { padding-top: 70px; }.hero-grid { grid-template-columns: 1fr; gap: 8px; }.hero-copy { padding-bottom: 0; }.availability { font-size: 9px; }.eyebrow { margin-top: 27px; font-size: 8px; }h1 { max-width: 620px; font-size: clamp(38px, 9.5vw, 58px); }.hero-subtitle { font-size: 12px; }.hero-visual { min-height: 390px; margin-top: 10px; }.dashboard { width: min(90%, 430px); }.chip-records { top: 25px; right: 0; }.chip-server { bottom: 70px; left: 0; }.chip-niches { right: 0; bottom: 7px; }.visual-caption { bottom: -5px; font-size: 7px; }.hero-bottom { margin-top: 19px; font-size: 7px; }
   .section { padding: 76px 0; }.section-heading { display: block; margin-bottom: 27px; }.section-heading h2, .contact-copy h2 { font-size: clamp(30px, 7.5vw, 40px); }.section-intro { margin-top: 13px; font-size: 10px; }
   .project-grid { grid-template-columns: 1fr; gap: 14px; }.project-art { height: 260px; }.browser-frame { width: 78%; height: 210px; }.project-body > p { min-height: unset; }.project-body h3 { font-size: 19px; }
-  .solution-grid { gap: 10px; }.solution-card { min-height: 215px; padding: 17px 14px; }.solution-card h3 { margin-top: 32px; font-size: 14px; }.solution-card p { font-size: 8px; }.solution-foot { left: 14px; font-size: 5px; }.architecture-grid { grid-template-columns: 1fr; }.architecture-card { min-height: 250px; padding: 20px 17px; }.architecture-card h3 { margin-top: 30px; font-size: 17px; }.architecture-card p { font-size: 9px; }.architecture-tags span { font-size: 6px; }
+  .solution-grid { gap: 10px; }.solution-card { min-height: 100%; padding: 17px 14px; }.solution-card h3 { margin-top: 32px; font-size: 14px; }.solution-card p { font-size: 8px; }.solution-foot { font-size: 5px; }.architecture-grid { grid-template-columns: 1fr; }.architecture-card { min-height: 100%; padding: 20px 17px; }.architecture-card h3 { margin-top: 30px; font-size: 17px; }.architecture-card p { font-size: 9px; }.architecture-tags span { font-size: 6px; }
   .pricing-grid { grid-template-columns: 1fr; gap: 12px; }.price-card { padding: 21px; }.price-card h3 { margin-top: 22px; }.price-featured { order: -1; }
-  .process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }.process-step { min-height: 174px; }
-  .quote-section { padding: 5px 0 33px; }.quote-banner { min-height: 120px; gap: 13px; padding: 19px 16px; }.quote-copy p { font-size: 9px; line-height: 1.8; }.quote-index { font-size: 22px; }.team-grid { grid-template-columns: 1fr; }.team-card { min-height: 260px; padding: 20px 18px 16px; }.career-grid { grid-template-columns: 1fr; }
+  .process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }.process-step { min-height: 100%; }
+  .quote-section { padding: 5px 0 33px; }.quote-banner { min-height: 120px; gap: 13px; padding: 19px 16px; }.quote-copy p { font-size: 9px; line-height: 1.8; }.quote-index { font-size: 22px; }.team-grid { grid-template-columns: 1fr; }.team-card { min-height: 100%; padding: 20px 18px 16px; }.career-grid { grid-template-columns: 1fr; }
   .section-contact { padding-top: 45px; padding-bottom: 60px; }.contact-shell { grid-template-columns: 1fr; gap: 27px; padding: 26px 20px; }.contact-action { padding: 21px 15px; }
   .footer-inner { min-height: 70px; flex-wrap: wrap; gap: 12px; padding-block: 14px; }.footer-copy { order: 3; width: 100%; font-size: 6px; }.footer-nav { margin-left: auto; }.footer-telegram { margin-left: 0; }
 }
@@ -255,8 +255,8 @@ h1 { max-width: 670px; margin-bottom: 20px; font-size: clamp(38px, 4.25vw, 61px)
   .container { width: calc(100% - 28px); }.brand-name { font-size: 8px; }.header-inner { gap: 8px; }.header-actions { gap: 4px; }.lang-switcher { width: 84px; height: 34px; }.header-cta { padding-inline: 7px; gap: 4px; font-size: 7px; }.menu-toggle { width: 34px; }
   .availability { gap: 6px; padding: 8px; font-size: 8px; }.hero-actions .button { min-height: 43px; padding-inline: 13px; font-size: 10px; }.hero-meta { gap: 12px; font-size: 7px; }.hero-visual { min-height: 350px; }.dashboard-content { padding: 17px 15px 13px; }.mock-stat { min-height: 73px; }.mock-stat strong { font-size: 20px; }.chart-bars { gap: 3px; }.chart-bars i { width: 5px; }.float-chip { gap: 6px; padding: 8px; }.float-chip b { font-size: 9px; }.float-chip small { font-size: 7px; }.chip-records { right: -3px; }.chip-server { left: -3px; }
   .hero-bottom { font-size: 6px; }.project-art { height: 235px; padding: 13px; }.browser-frame { width: 81%; height: 195px; }.preview-content { padding: 12px; }.phone-frame { right: 5%; bottom: 15px; width: 92px; height: 174px; }.project-body { padding: 18px 15px; }.project-index { font-size: 6px; }.project-body h3 { font-size: 17px; }.project-body h3 span { font-size: 11px; }.tag-list span { font-size: 6px; }
-  .solution-grid { grid-template-columns: 1fr; }.solution-card { min-height: 180px; padding: 18px; }.solution-card h3 { margin-top: 26px; font-size: 16px; }.solution-card p { max-width: 330px; font-size: 9px; }.solution-foot { left: 18px; font-size: 6px; }.architecture-card { min-height: 260px; padding: 19px 17px; }.architecture-card h3 { margin-top: 27px; font-size: 16px; }.architecture-card p { font-size: 9px; }
-  .process-step { padding: 16px 13px; }.process-step h3 { font-size: 12px; }.step-line { right: 12px; left: 56px; }.contact-links a { align-items: flex-start; flex-direction: column; gap: 6px; }
+  .solution-grid { grid-template-columns: 1fr; }.solution-card { min-height: 100%; padding: 18px; }.solution-card h3 { margin-top: 26px; font-size: 16px; }.solution-card p { max-width: 330px; font-size: 9px; }.solution-foot { font-size: 6px; }.architecture-card { min-height: 100%; padding: 19px 17px; }.architecture-card h3 { margin-top: 27px; font-size: 16px; }.architecture-card p { font-size: 9px; }
+  .process-step { min-height: 100%; padding: 16px 13px; }.process-step h3 { font-size: 12px; }.step-line { right: 12px; left: 56px; }.contact-links a { align-items: flex-start; flex-direction: column; gap: 6px; }
   .dialog-shell { padding: 24px 17px; }.contact-form { padding: 15px; }
   .quote-banner { gap: 10px; padding-inline: 13px; }.quote-copy p { font-size: 8px; }.quote-index { font-size: 18px; }.team-card h3 { font-size: 18px; }.team-role { font-size: 5px; }.team-card-foot { font-size: 5px; }
   .career-card { padding: 19px 17px; }.career-card h3 { margin-top: 24px; font-size: 17px; }.career-badge, .career-index { font-size: 6px; }
@@ -432,3 +432,28 @@ body .contact-links a b {
 #force-snow { z-index: 1 !important; }
 
 .scroll-card { filter: none; }
+
+.card,
+.island:not(.dashboard):not(.float-chip):not(.quote-banner):not(.contact-shell),
+.solution-card,
+.b2b-card,
+.tech-card {
+  height: auto;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.solution-foot {
+  position: static;
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+@media (max-width: 768px) {
+  .section-heading {
+    padding-inline: 2px;
+  }
+}
